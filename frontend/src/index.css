@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Circular+Std:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Corinthia&family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-base:        #0a0a0f;
+  --bg-elevated:    #111118;
+  --bg-surface:     #16161f;
+  --glass-bg:       rgba(255,255,255,0.04);
+  --glass-border:   rgba(255,255,255,0.07);
+  --green:          #1db954;
+  --green-dim:      rgba(29,185,84,0.15);
+  --green-glow:     rgba(29,185,84,0.35);
+  --violet:         #7c3aed;
+  --violet-dim:     rgba(124,58,237,0.15);
+  --pink:           #e91e8c;
+  --pink-dim:       rgba(233,30,140,0.15);
+  --text-primary:   #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted:     #475569;
+  --font-main: 'DM Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green); }
+
+/* Glass panel */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+}
+
+/* Animated equalizer bars */
+@keyframes eq1 { 0%,100%{height:4px} 50%{height:14px} }
+@keyframes eq2 { 0%,100%{height:10px} 50%{height:4px} }
+@keyframes eq3 { 0%,100%{height:7px} 33%{height:14px} 66%{height:4px} }
+
+.eq-bar:nth-child(1) { animation: eq1 0.8s ease-in-out infinite; }
+.eq-bar:nth-child(2) { animation: eq2 0.8s ease-in-out infinite 0.15s; }
+.eq-bar:nth-child(3) { animation: eq3 0.8s ease-in-out infinite 0.3s; }
+
+/* Pulse glow for now playing dot */
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 0 0 var(--green-glow); }
+  50%      { box-shadow: 0 0 0 8px transparent; }
+}
+
+/* Gradient shimmer for album art */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Slide up animation for queue items */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.queue-item { animation: slideUp 0.3s ease forwards; }
+.queue-item:nth-child(1) { animation-delay: 0.05s; }
+.queue-item:nth-child(2) { animation-delay: 0.10s; }
+.queue-item:nth-child(3) { animation-delay: 0.15s; }
+.queue-item:nth-child(4) { animation-delay: 0.20s; }
+.queue-item:nth-child(5) { animation-delay: 0.25s; }
+
+/* Login mesh background */
+@keyframes meshMove {
+  0%   { transform: translate(0,0) scale(1); }
+  33%  { transform: translate(-20px, 20px) scale(1.05); }
+  66%  { transform: translate(20px, -10px) scale(0.98); }
+  100% { transform: translate(0,0) scale(1); }
+}
