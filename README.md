@@ -1,18 +1,6 @@
 # 🎵 SpotifyAI — Music Intelligence System
 
 > AI-powered music recommendation using Neural Embeddings, K-Means Clustering & Personalization  
-> *AI Mini Project — Based on Marr, B. (2019). Artificial Intelligence in Practice. Wiley. Chapter 3: Spotify*
-
----
-
-## 👥 Team
-
-| Roll No | Name |
-|---------|------|
-| 10275 | Blaise Rodrigues |
-| 10283 | Daksh Thakkar |
-| 10287 | Aryan Verma |
-
 ---
 
 ## 📌 Project Overview
