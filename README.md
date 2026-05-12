@@ -1,7 +1,6 @@
 # 🎵 SpotifyAI — Music Intelligence System
 
-> AI-powered music recommendation using Neural Embeddings, K-Means Clustering & Personalization  
----
+AI-powered music recommendation using Neural Embeddings, K-Means Clustering & Personalization  
 
 ## 📌 Project Overview
 
