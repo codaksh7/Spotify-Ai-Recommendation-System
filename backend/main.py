@@ -13,10 +13,11 @@ from pydantic import BaseModel
 import sqlite3
 
 # ── CONFIG ────────────────────────────────────────────────────────────────────
-SONGS_DB_PATH   = Path("D:/spotify_ai_project/data/features/songs_db.json")
-EMBEDDINGS_PATH = Path("D:/spotify_ai_project/models/embeddings/embeddings_scaled.npy")
-SQLITE_PATH     = Path("D:/spotify_ai_project/backend/userdata.db")
-WAVEFORMS_PATH = Path("D:/spotify_ai_project/data/features/waveforms.json")
+PROJECT_ROOT    = Path(__file__).resolve().parent.parent
+SONGS_DB_PATH   = PROJECT_ROOT / "data" / "features" / "songs_db.json"
+EMBEDDINGS_PATH = PROJECT_ROOT / "data" / "models" / "embeddings" / "embeddings_scaled.npy"
+SQLITE_PATH     = PROJECT_ROOT / "backend" / "userdata.db"
+WAVEFORMS_PATH  = PROJECT_ROOT / "data" / "features" / "waveforms.json"
 TASTE_WINDOW    = 50   # only look at last 50 plays for taste profile
 # ──────────────────────────────────────────────────────────────────────────────
 
